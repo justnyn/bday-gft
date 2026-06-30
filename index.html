@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffb199);
+}
+
+.container{
+    text-align:center;
+    color:white;
+    z-index:10;
+    padding:20px;
+}
+
+h1{
+    font-size:3rem;
+    animation:pop 1s ease infinite alternate;
+}
+
+@keyframes pop{
+    from{transform:scale(1);}
+    to{transform:scale(1.08);}
+}
+
+h2{
+    margin-top:15px;
+    font-size:2rem;
+}
+
+p{
+    margin-top:20px;
+    font-size:1.1rem;
+    line-height:1.7;
+    max-width:500px;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+button{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    font-size:18px;
+    cursor:pointer;
+    background:white;
+    color:#ff4d6d;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* Balloons */
+
+.balloon{
+    position:absolute;
+    bottom:-150px;
+    width:60px;
+    height:80px;
+    border-radius:50%;
+    animation:float 10s linear infinite;
+}
+
+.balloon::after{
+    content:'';
+    position:absolute;
+    width:2px;
+    height:80px;
+    background:white;
+    left:50%;
+    top:80px;
+}
+
+.red{background:#ff4d6d; left:10%; animation-delay:0s;}
+.blue{background:#4da6ff; left:30%; animation-delay:2s;}
+.yellow{background:#ffd93d; left:50%; animation-delay:4s;}
+.green{background:#7bed9f; left:70%; animation-delay:1s;}
+.pink{background:#ff85c0; left:90%; animation-delay:3s;}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+
+@media(max-width:600px){
+
+h1{
+font-size:2.2rem;
+}
+
+h2{
+font-size:1.4rem;
+}
+
+p{
+font-size:1rem;
+}
+
+button{
+padding:12px 25px;
+font-size:16px;
+}
+
+.balloon{
+width:45px;
+height:60px;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="balloon red"></div>
+<div class="balloon blue"></div>
+<div class="balloon yellow"></div>
+<div class="balloon green"></div>
+<div class="balloon pink"></div>
+
+<div class="container">
+
+<h1>🎉 Happy Birthday 🎂</h1>
+
+<h2>Dear Friend ❤️</h2>
+
+<p>
+May your birthday be filled with happiness, laughter,
+love, and countless beautiful memories.
+May all your dreams come true and your smile
+always shine brightly.
+Have an amazing year ahead! 🎁✨
+</p>
+
+<button onclick="celebrate()">
+🎊 Celebrate 🎊
+</button>
+
+</div>
+
+<script>
+// Confetti
+
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let confetti=[];
+
+function randomColor(){
+const colors=[
+"#ff0a54",
+"#ff477e",
+"#ff7096",
+"#ff85a1",
+"#fbb1bd",
+"#ffd60a",
+"#00bbf9",
+"#06d6a0"
+];
+return colors[Math.floor(Math.random()*colors.length)];
+}
+
+function createConfetti(){
+
+for(let i=0;i<250;i++){
+
+confetti.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height-canvas.height,
+r:Math.random()*6+3,
+d:Math.random()*250,
+color:randomColor(),
+tilt:Math.random()*10-10,
+speed:Math.random()*3+2
+});
+
+}
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+confetti.forEach((c)=>{
+
+ctx.beginPath();
+ctx.fillStyle=c.color;
+ctx.fillRect(c.x,c.y,c.r,c.r*2);
+
+});
+
+update();
+
+requestAnimationFrame(draw);
+
+}
+
+function update(){
+
+confetti.forEach((c)=>{
+
+c.y+=c.speed;
+c.x+=Math.sin(c.d);
+
+if(c.y>canvas.height){
+
+c.y=-20;
+c.x=Math.random()*canvas.width;
+
+}
+
+});
+
+}
+
+createConfetti();
+draw();
+
+window.addEventListener("resize",()=>{
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+});
+
+function celebrate(){
+
+for(let i=0;i<150;i++){
+
+confetti.push({
+x:Math.random()*canvas.width,
+y:-20,
+r:Math.random()*6+3,
+d:Math.random()*250,
+color:randomColor(),
+tilt:Math.random()*10,
+speed:Math.random()*4+3
+});
+
+}
+
+const audio=new Audio("https://www.soundjay.com/human/applause-8.mp3");
+audio.play().catch(()=>{});
+
+}
+</script>
+
+</body>
+</html>
